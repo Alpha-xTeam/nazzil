@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نزّل — منصّة التنزيل</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v14m0 0 6-6m-6 6-6-6"/><path d="M5 20h14"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2V6H9V4.5Z"/><path d="M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3.5 19h17L12 4Z"/><path d="M12 10v4M12 16.8v.2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.2-4.5L4 8.4"/><path d="M4 4v4.4h4.4"/><path d="M4 13a8 8 0 0 0 14.2 4.5L20 15.6"/><path d="M20 20v-4.4h-4.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3c.7 5 3 7.3 8 8-5 .7-7.3 3-8 8-.7-5-3-7.3-8-8 5-.7 7.3-3 8-8Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M7 7l1 12h8l1-12"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4.5" height="7" rx="2"/><rect x="16.5" y="13" width="4.5" height="7" rx="2"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+    <header class="titlebar" id="titlebar">
+      <div class="tb-brand" data-tauri-drag-region>
+        <span class="tb-dot"></span>
+        <span class="tb-name">نزّل</span>
+        <span class="tb-tag mono">v1.0</span>
+      </div>
+      <div class="tb-drag" data-tauri-drag-region></div>
+      <div class="tb-controls">
+        <button class="tb-btn" id="win-min" title="تصغير" aria-label="تصغير"><svg><use href="#i-minus"/></svg></button>
+        <button class="tb-btn" id="win-max" title="تكبير" aria-label="تكبير"><svg><use href="#i-square"/></svg></button>
+        <button class="tb-btn tb-close" id="win-close" title="إغلاق" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="side">
+        <div class="side-glow" aria-hidden="true"></div>
+
+        <div class="brand">
+          <div class="brand-mark">
+            <svg><use href="#i-arrow-down"/></svg>
+          </div>
+          <div class="brand-text">
+            <h1>نزّل</h1>
+            <p>منصّة التنزيل</p>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="التنقل">
+          <button class="nav-item is-active" data-nav="download">
+            <svg><use href="#i-download"/></svg>
+            <span>تنزيل جديد</span>
+            <kbd>01</kbd>
+          </button>
+          <button class="nav-item" data-nav="queue">
+            <svg><use href="#i-clock"/></svg>
+            <span>قائمتي</span>
+            <span class="nav-count" id="nav-count">0</span>
+          </button>
+          <button class="nav-item" data-nav="history">
+            <svg><use href="#i-folder"/></svg>
+            <span>آخر التنزيلات</span>
+            <span class="nav-count nav-count-soft" id="nav-history-count">0</span>
+          </button>
+        </nav>
+
+        <div class="side-quote">
+          <svg><use href="#i-spark"/></svg>
+          <p>رابط واحد.<br>ملف على جهازك.</p>
+        </div>
+
+        <div class="side-spacer"></div>
+
+        <div class="tools-card">
+          <div class="tools-head">
+            <span>أدوات التشغيل</span>
+            <span class="tools-dot is-loading" id="tools-dot"></span>
+          </div>
+          <div class="tool-row">
+            <span>yt-dlp</span>
+            <span class="tool-state" id="tool-ytdlp">جاري الفحص…</span>
+          </div>
+          <div class="tool-row">
+            <span>ffmpeg</span>
+            <span class="tool-state" id="tool-ffmpeg">جاري الفحص…</span>
+          </div>
+          <button class="btn-soft" id="btn-setup" hidden>
+            <svg><use href="#i-refresh"/></svg>
+            <span>تجهيز الأدوات</span>
+          </button>
+          <p class="tools-note" id="tools-note" hidden>أول مرة تحتاج تنزيل الأدوات مرة واحدة.</p>
+        </div>
+
+        <div class="side-foot">
+          <span>30 يوم · 30 مشروع</span>
+          <span class="mono">04/30</span>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="hero">
+          <div class="hero-top">
+            <span class="eyebrow mono">DAY 04 — NAZZIL</span>
+            <span class="net-pill" id="net-pill">
+              <span class="net-dot"></span>
+              <span id="net-text">جاهز</span>
+            </span>
+          </div>
+          <h2>شنو تنزّل <span class="accent">اليوم؟</span></h2>
+          <p class="hero-sub">الصق رابط مقطع أو أغنية من مواقع التواصل، اختر الصيغة، وخليه علينا.</p>
+        </section>
+
+        <section class="panel input-panel" id="input-panel">
+          <div class="url-row">
+            <div class="url-field" id="url-field">
+              <svg class="url-icon"><use href="#i-link"/></svg>
+              <input id="url-input" dir="ltr" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." spellcheck="false" autocomplete="off" aria-label="رابط المقطع">
+              <button class="url-clear" id="btn-clear" hidden title="مسح" aria-label="مسح الرابط"><svg><use href="#i-x"/></svg></button>
+            </div>
+            <button class="btn-ghost btn-paste" id="btn-paste">
+              <svg><use href="#i-clipboard"/></svg>
+              <span>لصق</span>
+            </button>
+          </div>
+
+          <div class="options-row">
+            <div class="seg" role="tablist" aria-label="نوع التنزيل">
+              <button class="seg-btn is-active" data-kind="video" role="tab" aria-selected="true">
+                <svg><use href="#i-video"/></svg>
+                <span>فيديو</span>
+              </button>
+              <button class="seg-btn" data-kind="audio" role="tab" aria-selected="false">
+                <svg><use href="#i-music"/></svg>
+                <span>صوت</span>
+              </button>
+            </div>
+
+            <div class="quality-list" id="quality-video">
+              <button class="q-chip is-active" data-quality="best">أفضل جودة</button>
+              <button class="q-chip" data-quality="1080">1080p</button>
+              <button class="q-chip" data-quality="720">720p</button>
+              <button class="q-chip" data-quality="480">480p</button>
+            </div>
+            <div class="quality-list" id="quality-audio" hidden>
+              <button class="q-chip is-active" data-audio="mp3">MP3</button>
+              <button class="q-chip" data-audio="m4a">M4A</button>
+            </div>
+          </div>
+
+          <div class="preview-slot" id="preview-slot" hidden>
+            <div class="preview" id="preview"></div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-primary" id="btn-download" disabled>
+              <span id="btn-download-label">نزّل</span>
+              <svg><use href="#i-arrow-down"/></svg>
+            </button>
+            <button class="btn-ghost btn-fetch" id="btn-fetch" hidden>
+              <svg><use href="#i-refresh"/></svg>
+              <span>تحديث المعلومات</span>
+            </button>
+
+            <div class="dest">
+              <span class="dest-label">المكان</span>
+              <button class="dest-pick" id="dest-pick" title="تغيير مجلد الحفظ">
+                <svg><use href="#i-folder"/></svg>
+                <span class="dest-path mono" id="dest-path" dir="ltr">…</span>
+                <span class="dest-change">تغيير</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-msg" id="form-msg" hidden></div>
+        </section>
+
+        <section class="panel queue-panel" id="queue-panel" hidden>
+          <div class="section-head">
+            <div class="section-title">
+              <h3>قائمتي</h3>
+              <span class="section-chip mono" id="queue-count">0</span>
+            </div>
+            <button class="link-btn" id="btn-clear-done">مسح المكتملة</button>
+          </div>
+          <div class="queue-list" id="queue-list"></div>
+        </section>
+
+        <section class="panel history-panel" id="history-panel">
+          <div class="section-head">
+            <div class="section-title">
+              <h3>آخر التنزيلات</h3>
+              <span class="section-chip mono" id="history-count">0</span>
+            </div>
+            <button class="link-btn" id="btn-clear-history">مسح الكل</button>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+
+        <footer class="main-foot">
+          <span>يوتيوب · انستغرام · تيك توك · إكس · فيسبوك · ساوندكلاود · وأكثر</span>
+          <span class="mono">HUSSIEN / 2026</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
