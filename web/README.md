@@ -40,9 +40,11 @@
 
 ## النشر على GitHub Pages
 
-1. من المستودع: **Settings → Pages**.
-2. **Source:** Deploy from a branch → **Branch:** `main` → **Folder:** `/web`.
-3. بعد دقيقة تصير الصفحة على: `https://alpha-xteam.github.io/nazzil/`
+الصفحة تنتشر تلقائياً عبر GitHub Actions (`.github/workflows/deploy-pages.yml`):
+
+1. **Settings → Pages → Build and deployment → Source:** `GitHub Actions`.
+2. أي دفع يعدّل شي داخل `web/` يشغّل الـ workflow: يرفع محتوى `web/` كـ artifact وينشره.
+3. الصفحة على: `https://alpha-xteam.github.io/nazzil/`
 
 > المستودع **Public** عشان روابط التحميل تشتغل لأي شخص، وPages من مستودع عام مجانية. إذا رجّعت المستودع Private تحتاج خطة مدفوعة لـ Pages أو تستضيف `web/index.html` على Vercel / Netlify / Cloudflare Pages.
 
